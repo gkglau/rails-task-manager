@@ -1,0 +1,9 @@
+<%= form_with model: task do |f| %>
+  <%= f.label :title, class: "form-label p-1 mx-3"%>
+  <%= f.text_field :title, class: "form-control p-1 mb-3 mx-3" %>
+  <%= f.label :details, class: "form-label p-2 mx-3" %>
+  <%= f.text_field :details, class: "form-control p-1 mb-3 mx-3" %>
+  <%= f.checkbox :completed, class:"form-check-input p-1 m-3" %>
+  <%= f.label :completed, class:"form-label pt-3" %>
+  <%= f.submit class:"form-control btn btn-dark m-3" %>
+<% end %>

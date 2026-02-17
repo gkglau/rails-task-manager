@@ -1,0 +1,22 @@
+<div class="container mt-4">
+<h1>To-Do</h1>
+<div class="row">
+  <% @tasks.each do |task| %>
+
+  <div class="d-flex">
+    <%= form_for(task, data: {controller: "checkbox"}) do |f| %>
+      <%= f.checkbox :completed, data: {action: "click->checkbox#update"} %>
+      <%# <%= f.checkbox :completed, onClick: "form.submit()" %>
+    <% end %>
+
+    <%= link_to task.title, task_path(task["id"]), class:"text-reset text-decoration-none mb-2 mx-2" %>
+    </div>
+
+  <% end %>
+
+
+<%= link_to "New task",
+  new_task_path, class: "btn btn-dark"
+%>
+</div>
+</div>

@@ -1,0 +1,17 @@
+<div class="container m-4">
+<h2><%= @task.title %></h2>
+<hr>
+<p><%= @task.details %></p>
+<%= link_to "Delete",
+  task_path(@task),
+  data: {turbo_method: :delete, turbo_confirm: "Are you sure?"},
+  class: "btn btn-dark"
+%>
+
+<%# <%= render "form", task: @task %>
+
+<%= link_to "Edit",
+  edit_task_path,
+  class: "btn"
+%>
+</div>
